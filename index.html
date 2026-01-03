@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>AI寿司ネタ占い</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; background-color: #fffaf0; }
+        .box { border: 2px solid #333; padding: 20px; margin: 20px auto; width: 80%; max-width: 500px; background: white; border-radius: 10px; }
+        button { padding: 10px 20px; background: #ff4500; color: white; border: none; cursor: pointer; border-radius: 5px; }
+    </style>
+</head>
+<body>
+
+    <h1>🍣 AI寿司ネタ占い 🍣</h1>
+
+    <div class="box">
+        <p>生年月日: <input type="date" id="birth"></p>
+        <p>好きなネタ: 
+            <select id="sushi">
+                <option>マグロ</option><option>サーモン</option><option>炙りサーモン</option>
+                <option>いくら</option><option>カンパチ</option><option>はまち</option>
+                <option>ネギトロ</option><option>たまご</option><option>鉄火巻き</option>
+                <option>かんぴょう巻き</option><option>ウニマグロ</option><option>ウニ軍艦</option>
+                <option>どっさりカニ盛り</option><option>ツウが選ぶコハダ</option>
+            </select>
+        </p>
+        <p>身長: <input type="number" id="height" placeholder="cm"></p>
+        <p>足のサイズ: <input type="number" id="foot" placeholder="cm"></p>
+        
+        <button onclick="startUrnai()">占う！（無料枠 残り2回）</button>
+    </div>
+
+    <!-- 同意画面（最初は隠れている） -->
+    <div id="consent" style="display:none;" class="box">
+        <p>⚠️【確認】この診断はAIによるジョークであり根拠はありません。結果に対して責任は負えませんが、よろしいですか？</p>
+        <button onclick="showResult()">同意して結果を見る</button>
+    </div>
+
+    <div id="resultArea" style="display:none;" class="box">
+        <h2>診断結果</h2>
+        <p id="idDisp"></p> <button onclick="copyID()">IDをコピー</button>
+        <div id="aiText" style="border: 1px solid #ccc; padding: 10px; margin: 10px;"></div>
+        <p>あなたは全体で 120人中 15位 です！</p>
+    </div>
+
+    <script>
+        function generateID() {
+            const fruits = ["Apple", "Banana", "Cherry", "Grape", "Peach"];
+            const fruit = fruits[Math.floor(Math.random() * fruits.length)];
+            const num = Math.floor(Math.random() * 90000) + 10000;
+            return fruit + num;
+        }
+
+        function startUrnai() {
+            document.getElementById('consent').style.display = 'block';
+        }
+
+        function showResult() {
+            const myID = generateID();
+            document.getElementById('idDisp').innerText = "あなたのID: " + myID;
+            document.getElementById('aiText').innerText = "（ここにAIの診断結果が表示される仕組みになります）";
+            document.getElementById('resultArea').style.display = 'block';
+            document.getElementById('consent').style.display = 'none';
+        }
+
+        function copyID() {
+            const text = document.getElementById('idDisp').innerText;
+            navigator.clipboard.writeText(text.replace("あなたのID: ", ""));
+            alert("IDをコピーしました！");
+        }
+    </script>
+</body>
+</html>
